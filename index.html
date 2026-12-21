@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Riya Sharma ❤️</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#0b0c15',
+            roseGlow: '#ff6b9d',
+            lilacGlow: '#c084fc',
+            goldGlow: '#fbbf24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-midnight: #0b0c15;
+      --rose: #ff6b9d;
+      --lilac: #c084fc;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient nebula glows */
+    .nebula-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 157, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.08) 0%, transparent 48%),
+        #0b0c15;
+    }
+
+    #starfieldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(19, 21, 36, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-card-rose {
+      background: linear-gradient(145deg, rgba(255, 107, 157, 0.11), rgba(19, 21, 36, 0.72));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 107, 157, 0.25);
+      box-shadow: 0 12px 40px rgba(255, 107, 157, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Typewriter Cursor */
+    .type-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      background-color: var(--rose);
+      margin-left: 4px;
+      vertical-align: -0.15em;
+      animation: blink 0.85s step-end infinite;
+      box-shadow: 0 0 10px var(--rose);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating click heart bursts */
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Hug Shower Hearts */
+    .hug-heart {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 9998;
+      user-select: none;
+      animation: hugFall linear forwards;
+    }
+
+    @keyframes hugFall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--sway)) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* Route Map Animations */
+    .route-dash {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 22s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -320;
+      }
+    }
+
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    /* Open When Envelopes */
+    .envelope-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 107, 157, 0.45);
+      box-shadow: 0 16px 36px rgba(255, 107, 157, 0.14);
+    }
+
+    .envelope-flap {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
+    }
+
+    .envelope-card.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin-top 0.45s ease;
+    }
+
+    .envelope-card.open .envelope-body {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 1rem;
+    }
+
+    /* Game Canvas & Shake */
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      border-radius: 1rem;
+    }
+
+    .shake-hit {
+      animation: shake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    /* Stylish Game / Primary Buttons */
+    .btn-glow {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c084fc 100%);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 107, 157, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-glow:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Toast Notification */
+    #hugToast {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #hugToast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c15;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 107, 157, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 107, 157, 0.6);
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-500/30 selection:text-pink-100">
+  <!-- Ambient Background & Starfield Canvas -->
+  <div class="nebula-bg"></div>
+  <canvas id="starfieldCanvas"></canvas>
+
+  <!-- Floating Top Pill Navigation -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl">
+    <nav class="glass-card rounded-full px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
+      <a href="#hero" class="flex items-center gap-2 font-mono font-semibold text-pink-300 hover:text-pink-200 transition">
+        <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse"></span>
+        <span>riya.dev</span>
+      </a>
+      <div class="flex items-center gap-3 sm:gap-5 text-slate-300">
+        <a href="#route" class="hover:text-pink-300 transition">Route</a>
+        <a href="#code" class="hover:text-pink-300 transition">us.js</a>
+        <a href="#game" class="hover:text-pink-300 transition">Game</a>
+        <a href="#envelopes" class="hover:text-pink-300 transition hidden sm:inline">Envelopes</a>
+        <a href="#letter" class="hover:text-pink-300 transition">Letter</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center pt-24 pb-12">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card-rose text-xs sm:text-sm font-mono text-pink-200 mb-6 reveal">
+          <span>✨</span>
+          <span>status: missing_you_extra_today</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-white mb-6 min-h-[3.6em] sm:min-h-[2.6em]">
+          <span id="typewriterText"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed reveal">
+          Just a little corner of the internet built for <span class="text-pink-300 font-semibold">Riya Sharma</span>—tap anywhere on the screen to leave glowing hearts across the night sky.
+        </p>
+      </div>
+
+      <!-- Live Counters Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mt-2 reveal">
+        <!-- Counter 1: Together Since 16 Nov 2023 -->
+        <div class="glass-card-rose rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-pink-300 bg-pink-500/15 px-3 py-1 rounded-full">
+              Anniversary • 16 Nov 2023
+            </span>
+            <span class="text-lg">💞</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-white mb-5">Together Since</h2>
+          <div id="togetherGrid" class="grid grid-cols-5 gap-2 text-center">
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="tYears" class="text-xl sm:text-2xl font-extrabold font-mono text-pink-300">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Yrs</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="tDays" class="text-xl sm:text-2xl font-extrabold font-mono text-white">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Days</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="tHours" class="text-xl sm:text-2xl font-extrabold font-mono text-white">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Hrs</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="tMins" class="text-xl sm:text-2xl font-extrabold font-mono text-white">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Min</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="tSecs" class="text-xl sm:text-2xl font-extrabold font-mono text-purple-300">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Sec</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 font-mono mt-4 text-center">
+            // and counting every single second
+          </p>
+        </div>
+
+        <!-- Counter 2: Countdown to 15 January -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden border border-purple-400/20">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 px-3 py-1 rounded-full">
+              Birthday • 15 January
+            </span>
+            <span class="text-lg">🎂</span>
+          </div>
+          <h2 id="bdayTitle" class="text-lg sm:text-xl font-bold text-white mb-5">Countdown to Your Birthday</h2>
+
+          <div id="bdayCountdownGrid" class="grid grid-cols-4 gap-2.5 text-center">
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="bDays" class="text-xl sm:text-2xl font-extrabold font-mono text-amber-300">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Days</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="bHours" class="text-xl sm:text-2xl font-extrabold font-mono text-white">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Hrs</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="bMins" class="text-xl sm:text-2xl font-extrabold font-mono text-white">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Min</div>
+            </div>
+            <div class="bg-black/30 rounded-2xl py-3 px-1 border border-white/5">
+              <div id="bSecs" class="text-xl sm:text-2xl font-extrabold font-mono text-pink-300">0</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5">Sec</div>
+            </div>
+          </div>
+
+          <div id="bdayFestiveBanner" class="hidden text-center py-4 px-3 rounded-2xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-amber-400/20 border border-pink-400/30">
+            <p class="text-lg font-bold text-amber-200">🎉 Happy Birthday, Riya! 🎉</p>
+            <p class="text-xs text-slate-200 mt-1">May your year be bug-free, bright, and full of love ❤️</p>
+          </div>
+
+          <p id="bdaySubtext" class="text-xs text-slate-400 font-mono mt-4 text-center">
+            // getting ready to celebrate my favourite person
+          </p>
+        </div>
+      </div>
+
+      <!-- Scroll Down Cue -->
+      <div class="mt-12 text-center reveal">
+        <a href="#route" class="inline-flex flex-col items-center text-xs font-mono text-slate-400 hover:text-pink-300 transition">
+          <span>scroll down</span>
+          <span class="mt-1 animate-bounce text-pink-400 text-base">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 2. INTERACTIVE DISTANCE ROUTE ==================== -->
+    <section id="route" class="py-16 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-pink-300">01 // Unbroken Connection</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Distance Never Changes the Signal</h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Tap or hover any pin along our Uttar Pradesh route to see our little checkpoints.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <!-- SVG Animated Route -->
+        <div class="w-full overflow-hidden">
+          <svg id="routeSvg" viewBox="0 0 820 260" class="w-full h-auto select-none" role="img" aria-label="Animated route from Muradnagar to Ghaziabad to BIET Jhansi">
+            <defs>
+              <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff6b9d" />
+                <stop offset="40%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Subtle Grid Lines -->
+            <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+              <line x1="0" y1="65" x2="820" y2="65" />
+              <line x1="0" y1="130" x2="820" y2="130" />
+              <line x1="0" y1="195" x2="820" y2="195" />
+            </g>
+
+            <!-- Main Route Path (Glow Base) -->
+            <path id="fullRoutePath"
+              d="M 105 160 C 175 110, 235 110, 305 145 C 445 215, 595 85, 715 135"
+              fill="none"
+              stroke="url(#routeGrad)"
+              stroke-width="3"
+              stroke-opacity="0.28"
+            />
+
+            <!-- Animated Dashed Overlay -->
+            <path
+              d="M 105 160 C 175 110, 235 110, 305 145 C 445 215, 595 85, 715 135"
+              fill="none"
+              stroke="url(#routeGrad)"
+              stroke-width="3"
+              stroke-linecap="round"
+              class="route-dash"
+              filter="url(#softGlow)"
+            />
+
+            <!-- 11 km Highlight Badge between Muradnagar & Ghaziabad -->
+            <g transform="translate(205, 86)">
+              <rect x="-42" y="-16" width="84" height="30" rx="15" fill="rgba(255, 107, 157, 0.2)" stroke="#ff6b9d" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" fill="#ffd6e5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">11 km</text>
+            </g>
+
+            <!-- Across UP Badge between Ghaziabad & BIET Jhansi -->
+            <g transform="translate(520, 112)">
+              <rect x="-58" y="-14" width="116" height="26" rx="13" fill="rgba(192, 132, 252, 0.16)" stroke="rgba(192, 132, 252, 0.5)" stroke-width="1" />
+              <text x="0" y="3" text-anchor="middle" fill="#e9d5ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Across UP ✨</text>
+            </g>
+
+            <!-- Traveling Heart Pulse (animated via JS along path) -->
+            <g id="travelingHeart" filter="url(#softGlow)">
+              <circle r="11" fill="rgba(255, 107, 157, 0.28)" />
+              <text x="0" y="4.5" text-anchor="middle" font-size="13">❤️</text>
+            </g>
+
+            <!-- Pin 1: Muradnagar -->
+            <g class="route-pin cursor-pointer" data-pin="muradnagar" transform="translate(105, 160)">
+              <circle r="14" fill="rgba(255, 107, 157, 0.35)" class="pin-pulse" />
+              <circle r="10" fill="#ff6b9d" stroke="#0b0c15" stroke-width="3" />
+              <text x="0" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Muradnagar</text>
+              <text x="0" y="50" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">Akash's Side</text>
+            </g>
+
+            <!-- Pin 2: Ghaziabad -->
+            <g class="route-pin cursor-pointer" data-pin="ghaziabad" transform="translate(305, 145)">
+              <circle r="14" fill="rgba(192, 132, 252, 0.35)" class="pin-pulse" />
+              <circle r="10" fill="#c084fc" stroke="#0b0c15" stroke-width="3" />
+              <text x="0" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Ghaziabad</text>
+              <text x="0" y="50" text-anchor="middle" fill="#d8b4fe" font-family="JetBrains Mono, monospace" font-size="11">Riya's Home</text>
+            </g>
+
+            <!-- Pin 3: BIET Jhansi -->
+            <g class="route-pin cursor-pointer" data-pin="jhansi" transform="translate(715, 135)">
+              <circle r="14" fill="rgba(251, 191, 36, 0.35)" class="pin-pulse" />
+              <circle r="10" fill="#fbbf24" stroke="#0b0c15" stroke-width="3" />
+              <text x="0" y="34" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">BIET Jhansi</text>
+              <text x="0" y="50" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11">Future Dev 💻</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Interactive Pin Info Box -->
+        <div id="pinDetailBox" class="mt-5 p-4 rounded-2xl bg-black/35 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all">
+          <div>
+            <div id="pinDetailTitle" class="text-sm font-mono font-bold text-pink-300">
+              📍 Muradnagar ↔ Ghaziabad (11 km) ↔ BIET Jhansi
+            </div>
+            <p id="pinDetailText" class="text-sm text-slate-300 mt-1">
+              Whether it’s just 11 km between our homes or hundreds of kilometres across UP to BIET Jhansi, my heart stays connected to yours with zero latency.
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" data-pin-btn="muradnagar" class="px-3 py-1.5 rounded-full text-xs font-mono bg-pink-500/20 text-pink-200 border border-pink-400/30 hover:bg-pink-500/30 transition">Muradnagar</button>
+            <button type="button" data-pin-btn="ghaziabad" class="px-3 py-1.5 rounded-full text-xs font-mono bg-purple-500/20 text-purple-200 border border-purple-400/30 hover:bg-purple-500/30 transition">Ghaziabad</button>
+            <button type="button" data-pin-btn="jhansi" class="px-3 py-1.5 rounded-full text-xs font-mono bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 transition">BIET Jhansi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VS CODE & TERMINAL CARD ==================== -->
+    <section id="code" class="py-16 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-purple-300">02 // For My Upcoming Developer</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Compiled With Zero Errors</h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Hit <span class="font-mono text-pink-300">Run Code</span> to execute our favourite object.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#111322]">
+        <!-- macOS / VS Code Top Bar -->
+        <div class="flex items-center justify-between px-4 sm:px-5 py-3 bg-[#181b2e] border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/90"></span>
+            <span class="ml-3 text-xs sm:text-sm font-mono text-slate-300 bg-[#111322] px-3 py-1 rounded-t-lg border-t border-x border-white/10">
+              us.js
+            </span>
+          </div>
+          <button
+            id="runCodeBtn"
+            type="button"
+            class="btn-glow text-white text-xs sm:text-sm font-mono font-semibold px-4 py-1.5 rounded-full flex items-center gap-2 cursor-pointer"
+          >
+            <span>▶</span>
+            <span>Run Code</span>
+          </button>
+        </div>
+
+        <!-- Syntax-Highlighted Editor -->
+        <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto bg-[#0e101d]">
+          <div class="grid grid-cols-[24px_1fr] gap-4">
+            <div class="text-slate-600 select-none text-right">
+              1<br />2<br />3<br />4<br />5<br />6<br />7<br />8
+            </div>
+            <pre class="text-slate-200"><code><span class="text-purple-400">const</span> <span class="text-sky-300">us</span> <span class="text-pink-400">=</span> <span class="text-amber-300">{</span>
+  <span class="text-sky-200">partner</span>: <span class="text-emerald-300">"Riya Sharma"</span>,
+  <span class="text-sky-200">since</span>: <span class="text-emerald-300">"16 Nov 2023"</span>,
+  <span class="text-sky-200">homeDistance</span>: <span class="text-emerald-300">"11 km"</span>,
+  <span class="text-sky-200">campus</span>: <span class="text-emerald-300">"BIET Jhansi"</span>,
+  <span class="text-sky-200">role</span>: <span class="text-emerald-300">"Upcoming Developer"</span>,
+  <span class="text-sky-200">bond</span>: <span class="text-pink-400">Infinity</span>
+<span class="text-amber-300">}</span>;</code></pre>
+          </div>
+        </div>
+
+        <!-- Integrated Terminal Output -->
+        <div class="border-t border-white/10 bg-[#090a12] p-5 sm:p-6 font-mono text-xs sm:text-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs mb-3">
+            <span>TERMINAL — node us.js</span>
+            <span id="terminalStatus" class="text-emerald-400/80">ready</span>
+          </div>
+          <div id="terminalOutput" class="space-y-1.5 min-h-[96px] text-slate-300">
+            <p class="text-slate-500">$ Click "▶ Run Code" above to see what's in the console...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MINI-GAME: CATCH THE COMMITS ==================== -->
+    <section id="game" class="py-16 sm:py-20 reveal">
+      <div class="text-center mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-pink-300">03 // Interactive Love Game</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Catch the Commits</h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Catch <span class="text-pink-300 font-semibold">❤️ hearts</span>, <span class="text-purple-300 font-mono">&lt;3</span> tags, and <span class="text-amber-300">☕ coffee</span>. Dodge <span class="text-rose-400 font-mono">404 Errors</span>, <span class="text-rose-400 font-mono">Merge Conflicts</span>, and <span class="text-rose-400 font-mono">Long-Distance Bugs</span>. Reach <span class="text-amber-300 font-bold">16</span> (our anniversary date!) to unlock <span class="font-mono text-pink-300">secret_note.txt</span>.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto glass-card rounded-3xl p-4 sm:p-6">
+        <!-- HUD Bar (Outside Canvas) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
+          <div class="flex items-center gap-3">
+            <div class="bg-black/40 border border-white/10 rounded-2xl px-4 py-2 font-mono text-sm">
+              <span class="text-slate-400">Score:</span>
+              <span id="gameScore" class="text-pink-300 font-bold ml-1">0</span>
+              <span class="text-slate-500 text-xs">/ 16</span>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-2xl px-4 py-2 font-mono text-sm">
+              <span class="text-slate-400">Lives:</span>
+              <span id="gameLives" class="ml-1">❤️❤️❤️</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="startGameBtn" type="button" class="btn-glow text-white font-mono text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full cursor-pointer">
+              ▶ Start Game
+            </button>
+            <button id="restartGameBtn" type="button" class="hidden bg-white/10 hover:bg-white/20 text-white font-mono text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full border border-white/15 transition cursor-pointer">
+              ↻ Play Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Game Canvas Container -->
+        <div id="gameContainer" class="relative w-full h-[380px] sm:h-[430px] rounded-2xl overflow-hidden border border-white/10 bg-[#080912]">
+          <canvas id="gameCanvas"></canvas>
+
+          <!-- Overlay for Start / Game Over -->
+          <div id="gameOverlay" class="absolute inset-0 bg-[#0b0c15]/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center transition-opacity">
+            <div class="text-4xl mb-3">💻❤️</div>
+            <h3 id="overlayTitle" class="text-xl sm:text-2xl font-bold text-white">Ready to Catch the Commits?</h3>
+            <p id="overlayDesc" class="text-xs sm:text-sm text-slate-300 max-w-md mt-2">
+              Move with your mouse, drag with your finger on mobile, or use Left / Right arrow keys.
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls Hint -->
+        <p class="text-center text-xs font-mono text-slate-400 mt-3">
+          Controls: Mouse / Touch Drag / ← → Arrow Keys
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 5. "OPEN WHEN..." ENVELOPES ==================== -->
+    <section id="envelopes" class="py-16 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-300">04 // Little Envelopes</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">Open When...</h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Tap any envelope to unfold a note kept just for you.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Envelope 1 -->
+        <div class="envelope-card glass-card rounded-3xl p-6 cursor-pointer select-none" role="button" tabindex="0" aria-expanded="false">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">💻</span>
+            <span class="envelope-badge text-xs font-mono text-pink-300 bg-pink-500/15 px-3 py-1 rounded-full">Tap to Open</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+            Open when your code refuses to compile at BIET
+          </h3>
+          <div class="envelope-body text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4">
+            Take a deep breath, sip some water, and step away from the screen for five minutes. Every great developer has stared at a stubborn red error at 2 AM—you are smarter and more capable than any bug in that terminal. And remember, I’m always cheering for you from Muradnagar.
+          </div>
+        </div>
+
+        <!-- Envelope 2 -->
+        <div class="envelope-card glass-card rounded-3xl p-6 cursor-pointer select-none" role="button" tabindex="0" aria-expanded="false">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🏡</span>
+            <span class="envelope-badge text-xs font-mono text-purple-300 bg-purple-500/15 px-3 py-1 rounded-full">Tap to Open</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+            Open when you miss Ghaziabad
+          </h3>
+          <div class="envelope-body text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4">
+            Hostel days can feel long when all you want is home-cooked food and familiar streets. Hold on just a little longer—the next break will be here before you know it, and we’ll be back to being just 11 km apart, catching up on everything we missed.
+          </div>
+        </div>
+
+        <!-- Envelope 3 -->
+        <div class="envelope-card glass-card rounded-3xl p-6 cursor-pointer select-none" role="button" tabindex="0" aria-expanded="false">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🌙</span>
+            <span class="envelope-badge text-xs font-mono text-amber-300 bg-amber-400/15 px-3 py-1 rounded-full">Tap to Open</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+            Open when you miss me
+          </h3>
+          <div class="envelope-body text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4">
+            Chances are I’m already thinking about you right this second. Call me, text me, or just look up at the same night sky—no matter how many kilometres sit between Jhansi and Muradnagar, you’re always my favourite person to come home to.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FINAL LETTER & SEND A HUG ==================== -->
+    <section id="letter" class="py-16 sm:py-20 reveal">
+      <div class="max-w-3xl mx-auto glass-card-rose rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+        <div class="flex items-center gap-2 text-xs font-mono text-pink-300 mb-5">
+          <span>💌</span>
+          <span>final_letter.md</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Dear Riya,</h2>
+
+        <div class="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed">
+          <p>
+            There’s no big occasion today—no anniversary, no birthday, no festival. I just caught myself missing you a little extra and wanted to build something that would make you smile the moment you opened it.
+          </p>
+          <p>
+            Ever since <span class="text-pink-300 font-semibold">16 November 2023</span>, you’ve been the warmest part of my days. Watching you chase your dreams in Computer Science at BIET Jhansi and grow into an amazing developer makes me so proud of you.
+          </p>
+          <p>
+            Whether we’re 11 km apart between Muradnagar and Ghaziabad or miles apart across UP, my favourite place will always be right beside you. Thank you for being you.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="font-mono text-lg font-bold text-pink-300">— Akash</div>
+
+          <button
+            id="sendHugBtn"
+            type="button"
+            class="btn-glow text-white font-semibold px-7 py-3.5 rounded-full flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
+          >
+            <span>🤗</span>
+            <span>Send a Hug</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="relative z-10 text-center py-8 border-t border-white/5 text-xs sm:text-sm font-mono text-slate-400">
+    Deployed with ❤️ for Riya Sharma
+  </footer>
+
+  <!-- Secret Note Modal (Unlocked at Score 16) -->
+  <div id="secretModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card-rose rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative border border-pink-400/40 shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 font-mono text-xs mb-4">
+        <span>🎉</span>
+        <span>UNLOCKED: secret_note.txt</span>
+      </div>
+      <h3 class="text-2xl font-extrabold text-white mb-3">16 / 16 — Our Lucky Number!</h3>
+      <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+        You caught all 16 commits—just like <span class="text-pink-300 font-semibold">16 November</span>, the day everything started for us. No matter how busy college or coding gets, never forget that you are deeply loved, wildly appreciated, and missed every single day. ❤️
+      </p>
+      <button id="closeSecretModal" type="button" class="btn-glow text-white font-mono text-sm font-semibold px-6 py-2.5 rounded-full cursor-pointer">
+        Keep Playing ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- Dev Toast Notification for "Send a Hug" -->
+  <div id="hugToast" class="fixed bottom-6 left-1/2 z-50 glass-card-rose px-5 py-3 rounded-full font-mono text-xs sm:text-sm text-pink-100 border border-pink-400/40 shadow-2xl whitespace-nowrap">
+    Hug deployed to Muradnagar • Status: 200 OK ❤️
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      /* ---------------------------------------------------------
+         1. STARFIELD & FLOATING DEV/HEART PARTICLES CANVAS
+      --------------------------------------------------------- */
+      const starCanvas = document.getElementById('starfieldCanvas');
+      const starCtx = starCanvas.getContext('2d');
+      let stars = [];
+      let floaters = [];
+      const floaterSymbols = ['{ }', '</>', '<3', '♥', '✦'];
+
+      function resizeStarfield() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        starCanvas.width = window.innerWidth * dpr;
+        starCanvas.height = window.innerHeight * dpr;
+        starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const starCount = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random() * 0.7 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+        }));
+
+        const floaterCount = window.innerWidth < 640 ? 12 : 20;
+        floaters = Array.from({ length: floaterCount }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vy: -(Math.random() * 0.35 + 0.15),
+          vx: (Math.random() - 0.5) * 0.2,
+          symbol: floaterSymbols[Math.floor(Math.random() * floaterSymbols.length)],
+          size: Math.random() * 6 + 11,
+          alpha: Math.random() * 0.22 + 0.08,
+          color: Math.random() > 0.5 ? '#ff6b9d' : '#c084fc',
+        }));
+      }
+
+      function animateStarfield(time) {
+        starCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        // Draw twinkling stars
+        for (const s of stars) {
+          const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 0.06 + s.phase);
+          starCtx.beginPath();
+          starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          starCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha * twinkle})`;
+          starCtx.fill();
+        }
+
+        // Draw drifting dev/heart particles
+        starCtx.font = '600 13px "JetBrains Mono", monospace';
+        for (const f of floaters) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y < -30) {
+            f.y = window.innerHeight + 30;
+            f.x = Math.random() * window.innerWidth;
+          }
+          starCtx.save();
+          starCtx.globalAlpha = f.alpha;
+          starCtx.fillStyle = f.color;
+          starCtx.font = `600 ${f.size}px "JetBrains Mono", monospace`;
+          starCtx.fillText(f.symbol, f.x, f.y);
+          starCtx.restore();
+        }
+
+        requestAnimationFrame(animateStarfield);
+      }
+
+      /* ---------------------------------------------------------
+         2. CLICK / TAP ANYWHERE TO SPAWN FLOATING HEART BURSTS
+      --------------------------------------------------------- */
+      const burstIcons = ['❤️', '💖', '✨', '💕', '💗'];
+      document.addEventListener('pointerdown', (e) => {
+        // Avoid interfering with canvas game dragging
+        if (e.target.id === 'gameCanvas') return;
+        const count = 5;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'click-heart';
+          el.textContent = burstIcons[Math.floor(Math.random() * burstIcons.length)];
+          el.style.left = `${e.clientX}px`;
+          el.style.top = `${e.clientY}px`;
+          el.style.fontSize = `${12 + Math.random() * 12}px`;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+          const dist = 35 + Math.random() * 45;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 25}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1150);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         3. TYPEWRITER HEADLINE
+      --------------------------------------------------------- */
+      const headline = 'Hey Riya, no special occasion—just missing you a little extra today.';
+      const typewriterEl = document.getElementById('typewriterText');
+      let charIdx = 0;
+
+      function runTypewriter() {
+        if (charIdx <= headline.length) {
+          typewriterEl.textContent = headline.slice(0, charIdx);
+          charIdx++;
+          const delay = charIdx < 10 ? 65 : 42;
+          setTimeout(runTypewriter, delay);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         4. LIVE COUNTERS (IST)
+      --------------------------------------------------------- */
+      const anniversaryDate = new Date('2023-11-16T00:00:00+05:30');
+
+      function updateCounters() {
+        const now = new Date();
+
+        // 1) Together Since 16 Nov 2023
+        let diffMs = Math.max(0, now - anniversaryDate);
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const secs = totalSeconds % 60;
+        const totalMins = Math.floor(totalSeconds / 60);
+        const mins = totalMins % 60;
+        const totalHours = Math.floor(totalMins / 60);
+        const hours = totalHours % 24;
+        const totalDays = Math.floor(totalHours / 24);
+        const years = Math.floor(totalDays / 365.2425);
+        const days = Math.floor(totalDays - years * 365.2425);
+
+        document.getElementById('tYears').textContent = years;
+        document.getElementById('tDays').textContent = days;
+        document.getElementById('tHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('tMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('tSecs').textContent = String(secs).padStart(2, '0');
+
+        // 2) Countdown to 15 January (IST)
+        const istOffsetMs = 5.5 * 60 * 60 * 1000;
+        const istNow = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + istOffsetMs);
+        const currentYear = istNow.getFullYear();
+        const isBirthdayToday = istNow.getMonth() === 0 && istNow.getDate() === 15;
+
+        const gridEl = document.getElementById('bdayCountdownGrid');
+        const bannerEl = document.getElementById('bdayFestiveBanner');
+        const subEl = document.getElementById('bdaySubtext');
+
+        if (isBirthdayToday) {
+          gridEl.classList.add('hidden');
+          bannerEl.classList.remove('hidden');
+          subEl.textContent = '// today is all about you, Riya! 🎂';
+        } else {
+          gridEl.classList.remove('hidden');
+          bannerEl.classList.add('hidden');
+
+          let targetYear = currentYear;
+          if (istNow.getMonth() > 0 || (istNow.getMonth() === 0 && istNow.getDate() > 15)) {
+            targetYear = currentYear + 1;
+          }
+          const nextBday = new Date(`${targetYear}-01-15T00:00:00+05:30`);
+          const bDiff = Math.max(0, nextBday - now);
+          const bSecsTotal = Math.floor(bDiff / 1000);
+          const bS = bSecsTotal % 60;
+          const bM = Math.floor(bSecsTotal / 60) % 60;
+          const bH = Math.floor(bSecsTotal / 3600) % 24;
+          const bD = Math.floor(bSecsTotal / 86400);
+
+          document.getElementById('bDays').textContent = bD;
+          document.getElementById('bHours').textContent = String(bH).padStart(2, '0');
+          document.getElementById('bMins').textContent = String(bM).padStart(2, '0');
+          document.getElementById('bSecs').textContent = String(bS).padStart(2, '0');
+          subEl.textContent = `// counting down to 15 January ${targetYear}`;
+        }
+      }
+
+      /* ---------------------------------------------------------
+         5. INTERACTIVE SVG ROUTE ANIMATION
+      --------------------------------------------------------- */
+      const routePath = document.getElementById('fullRoutePath');
+      const travelingHeart = document.getElementById('travelingHeart');
+      let routeProgress = 0;
+
+      function animateRouteHeart() {
+        if (routePath && travelingHeart) {
+          const totalLen = routePath.getTotalLength();
+          routeProgress = (routeProgress + 0.0028) % 1;
+          // Smooth ping-pong or forward loop
+          const pt = routePath.getPointAtLength(routeProgress * totalLen);
+          travelingHeart.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+        }
+        requestAnimationFrame(animateRouteHeart);
+      }
+
+      const pinDetails = {
+        muradnagar: {
+          title: '📍 Muradnagar, UP — Akash’s Side',
+          text: 'Just 11 km away from Ghaziabad—where someone is constantly thinking about you and cheering for your dreams.',
+        },
+        ghaziabad: {
+          title: '📍 Ghaziabad, UP — Riya’s Home (11 km away)',
+          text: 'Only 11 kilometres apart when you’re home, making every meet-up and every little drive feel like the best part of the week.',
+        },
+        jhansi: {
+          title: '📍 BIET Jhansi — Future Developer in the Making',
+          text: 'Hundreds of kilometres across UP, yet the connection stays unbroken. So proud of everything you’re building in Computer Science.',
+        },
+      };
+
+      function selectPin(key) {
+        const info = pinDetails[key];
+        if (!info) return;
+        document.getElementById('pinDetailTitle').textContent = info.title;
+        document.getElementById('pinDetailText').textContent = info.text;
+      }
+
+      document.querySelectorAll('.route-pin').forEach((pin) => {
+        const key = pin.getAttribute('data-pin');
+        pin.addEventListener('click', () => selectPin(key));
+        pin.addEventListener('mouseenter', () => selectPin(key));
+      });
+
+      document.querySelectorAll('[data-pin-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => selectPin(btn.getAttribute('data-pin-btn')));
+      });
+
+      /* ---------------------------------------------------------
+         6. VS CODE TERMINAL "RUN CODE" ANIMATION
+      --------------------------------------------------------- */
+      const runCodeBtn = document.getElementById('runCodeBtn');
+      const terminalOutput = document.getElementById('terminalOutput');
+      const terminalStatus = document.getElementById('terminalStatus');
+      let isTerminalRunning = false;
+
+      const consoleLines = [
+        { text: '> Compiling us.js...', color: 'text-slate-400' },
+        { text: '✔ Partner verified: Riya Sharma (Upcoming Developer 💻)', color: 'text-emerald-300' },
+        { text: '✔ Bond strength: Infinity (0% packet loss across UP)', color: 'text-pink-300' },
+        { text: '✔ Message from Akash: "So proud of how hard you work at BIET Jhansi. Keep building amazing things—I’ll always be your #1 fan."', color: 'text-amber-200' },
+        { text: 'Process exited with code 0 ❤️', color: 'text-purple-300' },
+      ];
+
+      runCodeBtn.addEventListener('click', () => {
+        if (isTerminalRunning) return;
+        isTerminalRunning = true;
+        terminalOutput.innerHTML = '';
+        terminalStatus.textContent = 'running...';
+        terminalStatus.className = 'text-amber-300';
+
+        let lineIdx = 0;
+        function printNextLine() {
+          if (lineIdx >= consoleLines.length) {
+            isTerminalRunning = false;
+            terminalStatus.textContent = 'exit 0 ✓';
+            terminalStatus.className = 'text-emerald-400';
+            return;
+          }
+          const item = consoleLines[lineIdx];
+          const p = document.createElement('p');
+          p.className = item.color;
+          terminalOutput.appendChild(p);
+
+          let c = 0;
+          function typeLine() {
+            if (c <= item.text.length) {
+              p.textContent = item.text.slice(0, c);
+              c += 2;
+              setTimeout(typeLine, 18);
+            } else {
+              p.textContent = item.text;
+              lineIdx++;
+              setTimeout(printNextLine, 260);
+            }
+          }
+          typeLine();
+        }
+        printNextLine();
+      });
+
+      /* ---------------------------------------------------------
+         7. INTERACTIVE MINI-GAME: "CATCH THE COMMITS"
+      --------------------------------------------------------- */
+      const gameCanvas = document.getElementById('gameCanvas');
+      const gCtx = gameCanvas.getContext('2d');
+      const gameContainer = document.getElementById('gameContainer');
+      const gameOverlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayDesc = document.getElementById('overlayDesc');
+      const startGameBtn = document.getElementById('startGameBtn');
+      const restartGameBtn = document.getElementById('restartGameBtn');
+      const scoreEl = document.getElementById('gameScore');
+      const livesEl = document.getElementById('gameLives');
+      const secretModal = document.getElementById('secretModal');
+      const closeSecretModal = document.getElementById('closeSecretModal');
+
+      let gWidth = 600;
+      let gHeight = 400;
+      let gameRunning = false;
+      let score = 0;
+      let lives = 3;
+      let unlockedSecret = false;
+      let items = [];
+      let fireworks = [];
+      let lastSpawn = 0;
+      let keys = { left: false, right: false };
+
+      const catcher = {
+        x: 300,
+        y: 350,
+        w: 92,
+        h: 20,
+        speed: 7,
+      };
+
+      const goodTypes = [
+        { label: '❤️', kind: 'emoji', color: '#ff6b9d' },
+        { label: '<3', kind: 'tag', color: '#c084fc' },
+        { label: '☕', kind: 'emoji', color: '#fbbf24' },
+      ];
+
+      const badTypes = [
+        { label: '404 Error', color: '#fb7185' },
+        { label: 'Merge Conflict', color: '#f43f5e' },
+        { label: 'Long-Distance Bug', color: '#e11d48' },
+      ];
+
+      function resizeGameCanvas() {
+        const rect = gameContainer.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        gWidth = rect.width;
+        gHeight = rect.height;
+        gameCanvas.width = gWidth * dpr;
+        gameCanvas.height = gHeight * dpr;
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        catcher.y = gHeight - 36;
+        catcher.w = gWidth < 460 ? 78 : 96;
+        catcher.x = Math.min(Math.max(catcher.x, catcher.w / 2), gWidth - catcher.w / 2);
+      }
+
+      function spawnFireworks() {
+        const colors = ['#ff6b9d', '#c084fc', '#fbbf24', '#38bdf8', '#34d399'];
+        for (let b = 0; b < 4; b++) {
+          const cx = gWidth * (0.2 + Math.random() * 0.6);
+          const cy = gHeight * (0.2 + Math.random() * 0.4);
+          for (let i = 0; i < 24; i++) {
+            const angle = (Math.PI * 2 * i) / 24;
+            const speed = 1.5 + Math.random() * 3.5;
+            fireworks.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              r: 2 + Math.random() * 2.5,
+            });
+          }
+        }
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = score;
+        livesEl.textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+      }
+
+      function resetGame() {
+        score = 0;
+        lives = 3;
+        unlockedSecret = false;
+        items = [];
+        fireworks = [];
+        catcher.x = gWidth / 2;
+        updateHUD();
+        gameOverlay.classList.add('opacity-0', 'pointer-events-none');
+        startGameBtn.classList.add('hidden');
+        restartGameBtn.classList.remove('hidden');
+        gameRunning = true;
+      }
+
+      function triggerGameOver() {
+        gameRunning = false;
+        overlayTitle.textContent = 'Oops! Too Many Bugs 🐛';
+        overlayDesc.textContent = `You caught ${score} commits! Hit Play Again to reach 16 and unlock secret_note.txt.`;
+        gameOverlay.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      function spawnItem() {
+        const isBad = Math.random() < 0.34;
+        if (isBad) {
+          const b = badTypes[Math.floor(Math.random() * badTypes.length)];
+          items.push({
+            x: 55 + Math.random() * (gWidth - 110),
+            y: -24,
+            vy: 2.3 + Math.random() * 1.7 + Math.min(score * 0.05, 1.5),
+            isBad: true,
+            label: b.label,
+            color: b.color,
+            w: 94,
+            h: 26,
+          });
+        } else {
+          const g = goodTypes[Math.floor(Math.random() * goodTypes.length)];
+          items.push({
+            x: 32 + Math.random() * (gWidth - 64),
+            y: -24,
+            vy: 2.1 + Math.random() * 1.5 + Math.min(score * 0.04, 1.2),
+            isBad: false,
+            label: g.label,
+            kind: g.kind,
+            color: g.color,
+            w: 36,
+            h: 28,
+          });
+        }
+      }
+
+      function gameLoop(ts) {
+        gCtx.clearRect(0, 0, gWidth, gHeight);
+
+        // Subtle grid inside game canvas
+        gCtx.strokeStyle = 'rgba(255,255,255,0.03)';
+        gCtx.lineWidth = 1;
+        for (let x = 0; x < gWidth; x += 40) {
+          gCtx.beginPath();
+          gCtx.moveTo(x, 0);
+          gCtx.lineTo(x, gHeight);
+          gCtx.stroke();
+        }
+
+        if (gameRunning) {
+          if (keys.left) catcher.x -= catcher.speed;
+          if (keys.right) catcher.x += catcher.speed;
+          catcher.x = Math.min(Math.max(catcher.x, catcher.w / 2 + 6), gWidth - catcher.w / 2 - 6);
+
+          if (ts - lastSpawn > 760) {
+            spawnItem();
+            lastSpawn = ts;
+          }
+
+          // Update & draw falling items
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.vy;
+
+            // Draw item
+            if (it.isBad) {
+              gCtx.save();
+              gCtx.font = '600 11px "JetBrains Mono", monospace';
+              const textW = gCtx.measureText(it.label).width;
+              const pillW = textW + 18;
+              it.w = pillW;
+              gCtx.fillStyle = 'rgba(244, 63, 94, 0.2)';
+              gCtx.strokeStyle = it.color;
+              gCtx.lineWidth = 1.2;
+              gCtx.beginPath();
+              gCtx.roundRect(it.x - pillW / 2, it.y - 13, pillW, 26, 13);
+              gCtx.fill();
+              gCtx.stroke();
+              gCtx.fillStyle = '#fecdd3';
+              gCtx.textAlign = 'center';
+              gCtx.textBaseline = 'middle';
+              gCtx.fillText(it.label, it.x, it.y);
+              gCtx.restore();
+            } else {
+              gCtx.save();
+              if (it.kind === 'tag') {
+                gCtx.font = '700 16px "JetBrains Mono", monospace';
+                gCtx.fillStyle = it.color;
+                gCtx.shadowColor = it.color;
+                gCtx.shadowBlur = 10;
+              } else {
+                gCtx.font = '22px sans-serif';
+              }
+              gCtx.textAlign = 'center';
+              gCtx.textBaseline = 'middle';
+              gCtx.fillText(it.label, it.x, it.y);
+              gCtx.restore();
+            }
+
+            // Collision with catcher
+            const hitY = it.y + 12 >= catcher.y - catcher.h / 2 && it.y - 12 <= catcher.y + catcher.h / 2;
+            const hitX = Math.abs(it.x - catcher.x) <= catcher.w / 2 + it.w / 2 - 8;
+
+            if (hitY && hitX) {
+              if (it.isBad) {
+                lives--;
+                updateHUD();
+                gameContainer.classList.remove('shake-hit');
+                void gameContainer.offsetWidth;
+                gameContainer.classList.add('shake-hit');
+                if (lives <= 0) {
+                  triggerGameOver();
+                }
+              } else {
+                score++;
+                updateHUD();
+                if (score === 16 && !unlockedSecret) {
+                  unlockedSecret = true;
+                  spawnFireworks();
+                  setTimeout(() => {
+                    secretModal.classList.remove('hidden');
+                    secretModal.classList.add('flex');
+                  }, 650);
+                }
+              }
+              items.splice(i, 1);
+              continue;
+            }
+
+            if (it.y > gHeight + 40) {
+              items.splice(i, 1);
+            }
+          }
+        }
+
+        // Draw glowing catcher paddle
+        gCtx.save();
+        const grad = gCtx.createLinearGradient(catcher.x - catcher.w / 2, 0, catcher.x + catcher.w / 2, 0);
+        grad.addColorStop(0, '#ff6b9d');
+        grad.addColorStop(1, '#c084fc');
+        gCtx.fillStyle = grad;
+        gCtx.shadowColor = '#ff6b9d';
+        gCtx.shadowBlur = 16;
+        gCtx.beginPath();
+        gCtx.roundRect(catcher.x - catcher.w / 2, catcher.y - catcher.h / 2, catcher.w, catcher.h, 10);
+        gCtx.fill();
+        gCtx.fillStyle = '#ffffff';
+        gCtx.font = '700 11px "JetBrains Mono", monospace';
+        gCtx.textAlign = 'center';
+        gCtx.textBaseline = 'middle';
+        gCtx.shadowBlur = 0;
+        gCtx.fillText('< Riya />', catcher.x, catcher.y + 0.5);
+        gCtx.restore();
+
+        // Draw fireworks
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const fw = fireworks[i];
+          fw.x += fw.vx;
+          fw.y += fw.vy;
+          fw.vy += 0.04;
+          fw.alpha -= 0.016;
+          if (fw.alpha <= 0) {
+            fireworks.splice(i, 1);
+            continue;
+          }
+          gCtx.save();
+          gCtx.globalAlpha = fw.alpha;
+          gCtx.fillStyle = fw.color;
+          gCtx.beginPath();
+          gCtx.arc(fw.x, fw.y, fw.r, 0, Math.PI * 2);
+          gCtx.fill();
+          gCtx.restore();
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      // Game Input Listeners (Mouse, Touch, Keyboard)
+      function moveCatcherToClientX(clientX) {
+        const rect = gameCanvas.getBoundingClientRect();
+        catcher.x = clientX - rect.left;
+      }
+
+      gameCanvas.addEventListener('mousemove', (e) => {
+        if (gameRunning) moveCatcherToClientX(e.clientX);
+      });
+
+      gameCanvas.addEventListener('touchstart', (e) => {
+        if (gameRunning && e.touches[0]) moveCatcherToClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      gameCanvas.addEventListener('touchmove', (e) => {
+        if (gameRunning && e.touches[0]) {
+          e.preventDefault();
+          moveCatcherToClientX(e.touches[0].clientX);
+        }
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') keys.left = true;
+        if (e.key === 'ArrowRight') keys.right = true;
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft') keys.left = false;
+        if (e.key === 'ArrowRight') keys.right = false;
+      });
+
+      startGameBtn.addEventListener('click', resetGame);
+      restartGameBtn.addEventListener('click', resetGame);
+      closeSecretModal.addEventListener('click', () => {
+        secretModal.classList.add('hidden');
+        secretModal.classList.remove('flex');
+      });
+
+      /* ---------------------------------------------------------
+         8. "OPEN WHEN..." ENVELOPES
+      --------------------------------------------------------- */
+      document.querySelectorAll('.envelope-card').forEach((card) => {
+        function toggleEnvelope() {
+          const isOpen = card.classList.toggle('open');
+          card.setAttribute('aria-expanded', String(isOpen));
+          const badge = card.querySelector('.envelope-badge');
+          if (badge) badge.textContent = isOpen ? 'Opened ❤️' : 'Tap to Open';
+        }
+        card.addEventListener('click', toggleEnvelope);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleEnvelope();
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------
+         9. "SEND A HUG" FINALE SHOWER & TOAST
+      --------------------------------------------------------- */
+      const sendHugBtn = document.getElementById('sendHugBtn');
+      const hugToast = document.getElementById('hugToast');
+      let toastTimer = null;
+
+      sendHugBtn.addEventListener('click', () => {
+        // Show dev toast
+        hugToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => hugToast.classList.remove('show'), 3600);
+
+        // Full-screen heart shower
+        const hugEmojis = ['❤️', '💖', '🤗', '💕', '✨', '💗'];
+        for (let i = 0; i < 42; i++) {
+          setTimeout(() => {
+            const h = document.createElement('span');
+            h.className = 'hug-heart';
+            h.textContent = hugEmojis[Math.floor(Math.random() * hugEmojis.length)];
+            h.style.left = `${Math.random() * 100}vw`;
+            h.style.fontSize = `${18 + Math.random() * 20}px`;
+            h.style.animationDuration = `${2.4 + Math.random() * 2.2}s`;
+            h.style.setProperty('--sway', `${(Math.random() - 0.5) * 120}px`);
+            h.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4800);
+          }, i * 45);
+        }
+      });
+
+      /* ---------------------------------------------------------
+         10. SCROLL REVEAL (INTERSECTION OBSERVER)
+      --------------------------------------------------------- */
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      /* ---------------------------------------------------------
+         INITIALIZE EVERYTHING ON LOAD
+      --------------------------------------------------------- */
+      window.addEventListener('resize', () => {
+        resizeStarfield();
+        resizeGameCanvas();
+      });
+
+      window.onload = function () {
+        resizeStarfield();
+        resizeGameCanvas();
+        updateCounters();
+        setInterval(updateCounters, 1000);
+        runTypewriter();
+        requestAnimationFrame(animateStarfield);
+        requestAnimationFrame(animateRouteHeart);
+        requestAnimationFrame(gameLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
